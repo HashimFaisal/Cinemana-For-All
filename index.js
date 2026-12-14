@@ -198,7 +198,7 @@ function findBestMatch(items, metadata) {
   var first = candidates[0];
   if (first.score >= 1000) return first.item;
   if (first.titleScore < 0.84) return null;
-  if (metadata.year && first.year && metadata.year !== first.year && first.titleScore < 0.97) return null;
+  if (metadata.year && first.year && Math.abs(Number(metadata.year) - Number(first.year)) > 1) return null;
   if (candidates.length > 1 && first.score - candidates[1].score < 4 && first.titleScore < 0.98) return null;
   return first.item;
 }
@@ -287,7 +287,10 @@ function streamUrl(account, settings, mediaType, streamId, extension, directSour
 function listEpisodes(data, seasonNumber) {
   var episodesRoot = data && data.episodes;
   var list = [];
-  if (Array.isArray(episodesRoot)) return episodesRoot;
+  if (Array.isArray(episodesRoot)) return episodesRoot.filter(function(item) {
+    var itemSeason = item && (item.season != null ? item.season : item.season_number);
+    return itemSeason == null || Number(itemSeason) === Number(seasonNumber);
+  });
   if (!episodesRoot || typeof episodesRoot !== 'object') return list;
   var seasonKeys = Object.keys(episodesRoot);
   seasonKeys.forEach(function(key) {
