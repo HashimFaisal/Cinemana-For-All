@@ -1,0 +1,31 @@
+{
+  "name": "Cinemana For All",
+  "version": "0.1.0",
+  "description": "Independent Cinemana Xtream movie and series provider for Nuvio Enhanced. Configure your account locally in plugin settings.",
+  "author": "HashimFaisal",
+  "scrapers": [
+    {
+      "id": "cinemana-for-all",
+      "name": "CVN-Cinemana For All",
+      "description": "Movies and TV episodes from your configured Cinemana Xtream account.",
+      "version": "0.1.0",
+      "filename": "index.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true,
+      "hasSettings": true,
+      "contentLanguage": [
+        "ar",
+        "en"
+      ],
+      "formats": [
+        "mp4",
+        "mkv",
+        "m3u8",
+        "ts"
+      ]
+    }
+  ]
+}
