@@ -45,6 +45,10 @@ test('normalizes Arabic and English titles and rejects weak matches', function()
     { stream_id: 1, name: 'Completely Different Movie', year: '2022' }
   ], { tmdbId: '756999', titles: ['The Black Phone'], year: '2022' });
   assert.equal(match, null);
+  const wrongYear = provider.__test.findBestMatch([
+    { stream_id: 2, name: 'The Black Phone', year: '2018' }
+  ], { tmdbId: '756999', titles: ['The Black Phone'], year: '2022' });
+  assert.equal(wrongYear, null);
 });
 
 test('builds an authenticated movie URL using local settings and respects provider extension', function() {
@@ -63,6 +67,8 @@ test('maps a series episode by season and episode number', function() {
   } };
   assert.equal(provider.__test.findEpisode(data, 2, 1).id, 21);
   assert.equal(provider.__test.findEpisode(data, 1, 3), null);
+  const flat = { episodes: [{ id: 31, season: 1, episode_num: 3 }, { id: 23, season: 2, episode_num: 3 }] };
+  assert.equal(provider.__test.findEpisode(flat, 2, 3).id, 23);
 });
 
 test('resolves a movie through login, TMDB match, VOD info, and stream URL', async function() {
