@@ -53,11 +53,10 @@ function cleanServer(value) {
   if (!/^https?:\/\//i.test(server)) server = 'https://' + server;
   server = server.replace(/\/+$/, '');
   if (!/^https?:\/\//i.test(server) || /\s/.test(server)) throw new Error('Invalid server address');
-  var match = server.match(/^(https?):\\/\\/([^/?#]+)(?:[/?#].*)?$/i);
-  if (!match || !match[2] || /[@\\s]/.test(match[2])) throw new Error('Invalid server address');
+  var match = server.match(/^(https?):\/\/([^/?#]+)(?:[/?#].*)?$/i);
+  if (!match || !match[2] || /[@\s]/.test(match[2])) throw new Error('Invalid server address');
   return match[1].toLowerCase() + '://' + match[2];
 }
-
 function encode(value) {
   return encodeURIComponent(String(value == null ? '' : value));
 }
